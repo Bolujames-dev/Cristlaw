@@ -17,7 +17,7 @@ def home(request):
         'page_obj': featured_products,  # For pagination template
         'paginator': paginator,
     }
-    return render(request, 'pages/home.html', context)
+    return render(request, 'pages/index.html', context)
 
 def about(request):
     """About page"""
