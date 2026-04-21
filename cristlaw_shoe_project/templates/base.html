@@ -1,0 +1,288 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cristlaw Shoe - Premium Footwear</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* ===== NAVBAR ===== */
+        .navbar {
+            background: linear-gradient(90deg, #1a1f3a 0%, #2c3e50 100%);
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-decoration: none;
+            color: white;
+            transition: opacity 0.3s;
+        }
+
+        .navbar-brand:hover {
+            opacity: 0.8;
+        }
+
+        .logo {
+            width: 60px;
+            height: 60px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            padding: 3px;
+        }
+
+        .brand-text h1 {
+            font-size: 1.5em;
+            margin: 0;
+            color: white;
+            font-weight: 700;
+        }
+
+        .brand-text p {
+            font-size: 0.8em;
+            color: #bbb;
+            margin: 0;
+        }
+
+        .nav-center {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+
+        .nav-center a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .nav-center a:hover {
+            color: #667eea;
+        }
+
+        .nav-center a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #667eea;
+            transition: width 0.3s;
+        }
+
+        .nav-center a:hover::after {
+            width: 100%;
+        }
+
+        .nav-right {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .cart-icon {
+            color: white;
+            font-size: 1.3em;
+            text-decoration: none;
+            transition: transform 0.3s;
+        }
+
+        .cart-icon:hover {
+            transform: scale(1.1);
+        }
+
+        .admin-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .admin-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        /* ===== MAIN CONTENT ===== */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: linear-gradient(90deg, #1a1f3a 0%, #2c3e50 100%);
+            color: white;
+            padding: 50px 40px 20px;
+            margin-top: 80px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 20px;
+            font-size: 1.1em;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section a {
+            color: #bbb;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 10px;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: #667eea;
+        }
+
+        .footer-section p {
+            color: #bbb;
+            font-size: 0.9em;
+            margin-bottom: 10px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #999;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        @media (max-width: 768px) {
+            .navbar { flex-direction: column; gap: 15px; }
+            .nav-center { gap: 20px; font-size: 0.9em; }
+            .logo { width: 50px; height: 50px; }
+            .brand-text h1 { font-size: 1.2em; }
+        }
+    </style>
+</head>
+<body>
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar">
+        <a href="{% url 'pages:home' %}" class="navbar-brand">
+            <div class="logo">
+                <img src="{% static 'images/logo2.png' %}" alt="Cristlaw Logo" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22><text x=%2220%22 y=%2245%22 font-size=%2240%22>👟</text></svg>'">
+            </div>
+            <div class="brand-text">
+                <h1>Cristlaw Shoe</h1>
+                <p>Premium Footwear</p>
+            </div>
+        </a>
+
+        <ul class="nav-center">
+            <li><a href="{% url 'pages:home' %}">🏠 Home</a></li>
+            <li><a href="{% url 'products:shop' %}">👟 Shop</a></li>
+            <li><a href="{% url 'pages:about' %}">ℹ️ About</a></li>
+            <li><a href="{% url 'pages:contact' %}">📞 Contact</a></li>
+        </ul>
+
+        <div class="nav-right">
+            <a href="{% url 'cart:view_cart' %}" class="cart-icon" title="Shopping Cart">🛒</a>
+            <a href="{% url 'admin_panel:login' %}" class="admin-btn">🔐 Admin</a>
+        </div>
+    </nav>
+
+    <!-- ===== PAGE CONTENT ===== -->
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>👟 Cristlaw Shoe</h3>
+                <p>Premium footwear for everyone in Nigeria</p>
+                <p>🏪 Lagos, Nigeria<br>📞 +234 (0) XXX XXX XXXX<br>📧 info@cristlawshoe.com</p>
+            </div>
+
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="{% url 'pages:home' %}">Home</a></li>
+                    <li><a href="{% url 'products:shop' %}">Shop</a></li>
+                    <li><a href="{% url 'pages:about' %}">About Us</a></li>
+                    <li><a href="{% url 'pages:contact' %}">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Customer Service</h3>
+                <ul>
+                    <li><a href="#">Shipping Info</a></li>
+                    <li><a href="#">Returns</a></li>
+                    <li><a href="#">Size Guide</a></li>
+                    <li><a href="#">FAQs</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Follow Us</h3>
+                <ul>
+                    <li><a href="#">📱 Instagram</a></li>
+                    <li><a href="#">📱 Facebook</a></li>
+                    <li><a href="#">💬 WhatsApp</a></li>
+                    <li><a href="#">🐦 Twitter</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 Cristlaw Shoe. All rights reserved. | Designed with ❤️</p>
+        </div>
+    </footer>
+</body>
+</html>

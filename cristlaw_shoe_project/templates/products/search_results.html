@@ -1,0 +1,552 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Results - Cristlaw Shoe</title>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fa;
+            color: #333;
+        }
+
+        .navbar {
+            background-color: #2c3e50;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar-brand {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #667eea;
+        }
+
+        .search-section {
+            background-color: #ecf0f1;
+            padding: 1rem 0;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .search-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .search-form {
+            display: flex;
+            gap: 10px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .search-form input {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+
+        .search-form button {
+            padding: 10px 20px;
+            background-color: #667eea;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+
+        .search-form button:hover {
+            background-color: #764ba2;
+        }
+
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            min-height: calc(100vh - 400px);
+        }
+
+        .search-header {
+            margin-bottom: 40px;
+        }
+
+        .search-query {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        .search-results-count {
+            color: #95a5a6;
+            font-size: 0.95rem;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 250px;
+            background-color: #ecf0f1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.05);
+        }
+
+        .product-placeholder {
+            color: #95a5a6;
+            font-size: 3rem;
+        }
+
+        .product-body {
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-name {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+
+        .product-description {
+            color: #7f8c8d;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            flex-grow: 1;
+        }
+
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .product-price {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #667eea;
+        }
+
+        .badge {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .badge-success {
+            background-color: #d4edda;
+            color: #155724;
+        }
+
+        .badge-danger {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            text-decoration: none;
+            display: block;
+            text-align: center;
+            transition: all 0.3s;
+            background-color: #667eea;
+            color: white;
+            width: 100%;
+        }
+
+        .btn:hover {
+            background-color: #764ba2;
+            transform: translateY(-2px);
+        }
+
+        /* PAGINATION */
+        .pagination-container {
+            display: flex;
+            justify-content: center;
+            margin: 50px 0;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .pagination {
+            display: flex;
+            list-style: none;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .page-item {
+            display: inline-block;
+        }
+
+        .page-link {
+            padding: 8px 12px;
+            background-color: white;
+            color: #667eea;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: block;
+        }
+
+        .page-link:hover {
+            background-color: #667eea;
+            color: white;
+        }
+
+        .page-item.active .page-link {
+            background-color: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+
+        .page-item.disabled .page-link {
+            color: #ccc;
+            cursor: not-allowed;
+            background-color: #f8f9fa;
+        }
+
+        .page-info {
+            text-align: center;
+            color: #7f8c8d;
+            margin: 30px 0;
+            font-size: 0.95rem;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 60px 20px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .no-results-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+
+        .no-results h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+
+        .no-results p {
+            color: #7f8c8d;
+            margin-bottom: 30px;
+        }
+
+        .btn-back {
+            background-color: #667eea;
+            color: white;
+            display: inline-block;
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 4px;
+        }
+
+        .btn-back:hover {
+            background-color: #764ba2;
+        }
+
+        footer {
+            background-color: #2c3e50;
+            color: white;
+            margin-top: 60px;
+            padding: 40px 20px;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+                gap: 20px;
+            }
+
+            .search-form {
+                flex-direction: column;
+            }
+
+            .search-query {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="{% url 'pages:home' %}" class="navbar-brand">👟 Cristlaw Shoe</a>
+            <ul class="nav-links">
+                <li><a href="{% url 'pages:home' %}">Home</a></li>
+                <li><a href="{% url 'products:shop' %}">Shop</a></li>
+                <li><a href="{% url 'pages:about' %}">About</a></li>
+                <li><a href="{% url 'pages:contact' %}">Contact</a></li>
+                <li><a href="{% url 'cart:view_cart' %}">🛒 Cart</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- SEARCH BAR -->
+    <div class="search-section">
+        <div class="search-container">
+            <form class="search-form" method="GET" action="{% url 'products:search' %}">
+                <input 
+                    type="text" 
+                    name="q" 
+                    placeholder="Search shoes..." 
+                    value="{{ query }}"
+                    required
+                >
+                <button type="submit">Search</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <main>
+        <!-- SEARCH HEADER -->
+        <div class="search-header">
+            <div class="search-query">
+                🔍 Search Results for: <strong>"{{ query }}"</strong>
+            </div>
+            {% if products %}
+                <div class="search-results-count">
+                    Found {{ paginator.count }} result{{ paginator.count|pluralize }}
+                </div>
+            {% endif %}
+        </div>
+
+        <!-- PRODUCTS GRID -->
+        {% if products %}
+            <div class="products-grid">
+                {% for product in products %}
+                    <div class="product-card">
+                        <div class="product-image">
+                            {% if product.product_image %}
+                                <img src="{{ product.product_image.url }}" alt="{{ product.name }}">
+                            {% else %}
+                                <span class="product-placeholder">👟</span>
+                            {% endif %}
+                        </div>
+                        <div class="product-body">
+                            <h5 class="product-name">{{ product.name }}</h5>
+                            <p class="product-description">{{ product.description|truncatewords:15 }}</p>
+                            <div class="product-footer">
+                                <span class="product-price">₦{{ product.price }}</span>
+                                {% if product.is_in_stock %}
+                                    <span class="badge badge-success">In Stock</span>
+                                {% else %}
+                                    <span class="badge badge-danger">Out of Stock</span>
+                                {% endif %}
+                            </div>
+                            <a href="{% url 'products:product_detail' product.pk %}" class="btn">View Details</a>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+
+            <!-- PAGINATION -->
+            {% if paginator.num_pages > 1 %}
+                <div class="pagination-container">
+                    <ul class="pagination">
+                        <!-- First Page -->
+                        {% if products.has_previous %}
+                            <li class="page-item">
+                                <a class="page-link" href="?q={{ query }}&page=1">First</a>
+                            </li>
+                        {% else %}
+                            <li class="page-item disabled">
+                                <span class="page-link">First</span>
+                            </li>
+                        {% endif %}
+
+                        <!-- Previous Page -->
+                        {% if products.has_previous %}
+                            <li class="page-item">
+                                <a class="page-link" href="?q={{ query }}&page={{ products.previous_page_number }}">Previous</a>
+                            </li>
+                        {% else %}
+                            <li class="page-item disabled">
+                                <span class="page-link">Previous</span>
+                            </li>
+                        {% endif %}
+
+                        <!-- Page Numbers -->
+                        {% for num in paginator.page_range %}
+                            {% if products.number == num %}
+                                <li class="page-item active">
+                                    <span class="page-link">{{ num }}</span>
+                                </li>
+                            {% elif num > products.number|add:'-3' and num < products.number|add:'3' %}
+                                <li class="page-item">
+                                    <a class="page-link" href="?q={{ query }}&page={{ num }}">{{ num }}</a>
+                                </li>
+                            {% endif %}
+                        {% endfor %}
+
+                        <!-- Next Page -->
+                        {% if products.has_next %}
+                            <li class="page-item">
+                                <a class="page-link" href="?q={{ query }}&page={{ products.next_page_number }}">Next</a>
+                            </li>
+                        {% else %}
+                            <li class="page-item disabled">
+                                <span class="page-link">Next</span>
+                            </li>
+                        {% endif %}
+
+                        <!-- Last Page -->
+                        {% if products.has_next %}
+                            <li class="page-item">
+                                <a class="page-link" href="?q={{ query }}&page={{ paginator.num_pages }}">Last</a>
+                            </li>
+                        {% else %}
+                            <li class="page-item disabled">
+                                <span class="page-link">Last</span>
+                            </li>
+                        {% endif %}
+                    </ul>
+                </div>
+
+                <div class="page-info">
+                    <p>Page <strong>{{ products.number }}</strong> of <strong>{{ paginator.num_pages }}</strong> (Total: <strong>{{ paginator.count }}</strong> products)</p>
+                </div>
+            {% endif %}
+
+        {% else %}
+            <!-- NO RESULTS -->
+            <div class="no-results">
+                <div class="no-results-icon">🔍</div>
+                <h3>No Products Found</h3>
+                <p>We couldn't find any shoes matching "<strong>{{ query }}</strong>"</p>
+                <p style="margin-bottom: 30px; color: #95a5a6;">Try searching with different keywords or browse our complete collection</p>
+                <a href="{% url 'products:shop' %}" class="btn-back">← Browse All Shoes</a>
+            </div>
+        {% endif %}
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-container">
+            <p>&copy; 2024 Cristlaw Shoe. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Highlight search term in results
+        const query = "{{ query }}";
+        if (query) {
+            document.querySelectorAll('.search-query').forEach(el => {
+                const content = el.innerHTML;
+                const highlighted = content.replace(
+                    new RegExp((${query}), 'gi'),
+                    '<mark style="background-color: #fff3cd;">$1</mark>'
+                );
+                el.innerHTML = highlighted;
+            });
+        }
+    </script>
+</body>
+</html>

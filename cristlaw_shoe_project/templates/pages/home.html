@@ -1,0 +1,783 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cristlaw Shoe - Premium Footwear</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* ===== NAVBAR ===== */
+        .navbar {
+            background: linear-gradient(90deg, #1a1f3a 0%, #2c3e50 100%);
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-decoration: none;
+            color: white;
+        }
+
+        .logo {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8em;
+            font-weight: bold;
+            color: white;
+            box-shadow: 0 4px 10px rgba(102, 126, 234, 0.3);
+            overflow: hidden;
+        }
+
+        .logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            padding: 3px;
+        }
+
+        .brand-text h1 {
+            font-size: 1.5em;
+            margin: 0;
+            color: white;
+        }
+
+        .brand-text p {
+            font-size: 0.75em;
+            color: #bbb;
+            margin: 0;
+        }
+
+        .nav-center {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+
+        .nav-center a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .nav-center a:hover {
+            color: #667eea;
+        }
+
+        .nav-center a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #667eea;
+            transition: width 0.3s;
+        }
+
+        .nav-center a:hover::after {
+            width: 100%;
+        }
+
+        .nav-right {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .cart-icon {
+            color: white;
+            font-size: 1.3em;
+            text-decoration: none;
+            position: relative;
+            transition: transform 0.3s;
+        }
+
+        .cart-icon:hover {
+            transform: scale(1.1);
+        }
+
+        .admin-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .admin-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        /* ===== SEARCH BAR ===== */
+        .search-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 30px 40px;
+            text-align: center;
+        }
+
+        .search-container {
+            max-width: 600px;
+            margin: 0 auto;
+            display: flex;
+            gap: 10px;
+        }
+
+        .search-input {
+            flex: 1;
+            padding: 14px 20px;
+            border: none;
+            border-radius: 6px;
+            font-size: 1em;
+            transition: all 0.3s;
+        }
+
+        .search-input:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(255,255,255,0.2);
+        }
+
+        .search-btn {
+            padding: 14px 30px;
+            background: white;
+            color: #667eea;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .search-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 80px 40px;
+            text-align: center;
+            margin: 30px 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(102, 126, 234, 0.2);
+        }
+
+        .hero h2 {
+            font-size: 3em;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 1.2em;
+            margin-bottom: 30px;
+            opacity: 0.95;
+        }
+
+        .hero-btn {
+            display: inline-block;
+            background: white;
+            color: #667eea;
+            padding: 14px 40px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 1em;
+        }
+
+        .hero-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        /* ===== CONTAINER ===== */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ===== SECTION TITLE ===== */
+        .section-title {
+            text-align: center;
+            margin: 60px 0 40px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5em;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .section-title p {
+            font-size: 1.1em;
+            color: #666;
+        }
+
+        /* ===== PRODUCTS GRID ===== */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 280px;
+            background: linear-gradient(135deg, #f0f0f0 0%, #e8e8e8 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4em;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            font-weight: 600;
+        }
+
+        .badge-new {
+            background: #25d366;
+            color: white;
+        }
+
+        .badge-sale {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .product-info {
+            padding: 25px;
+        }
+
+        .product-name {
+            font-size: 1.2em;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 8px;
+        }
+
+        .product-description {
+            color: #666;
+            font-size: 0.95em;
+            margin-bottom: 15px;
+            line-height: 1.4;
+            min-height: 45px;
+        }
+
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 15px;
+            border-top: 1px solid #f0f0f0;
+        }
+
+        .product-price {
+            font-size: 1.5em;
+            font-weight: 700;
+            color: #667eea;
+        }
+
+        .product-status {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            font-weight: 600;
+        }
+
+        .status-in-stock {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-low {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .status-out {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .product-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .btn-view {
+            flex: 1;
+            padding: 12px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.3s;
+        }
+
+        .btn-view:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-cart {
+            padding: 12px 20px;
+            background: #25d366;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: block;
+        }
+
+        .btn-cart:hover {
+            background: #20c155;
+            transform: translateY(-2px);
+        }
+
+        /* ===== PAGINATION ===== */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 60px 0;
+            flex-wrap: wrap;
+        }
+
+        .pagination a, .pagination span {
+            padding: 10px 14px;
+            border: 2px solid #667eea;
+            border-radius: 6px;
+            text-decoration: none;
+            color: #667eea;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        .pagination a:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        .pagination .current {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+
+        .pagination span {
+            color: #ccc;
+            cursor: default;
+            border-color: #ccc;
+        }
+
+        /* ===== FEATURES SECTION ===== */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin: 80px 0;
+            padding: 40px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .feature {
+            text-align: center;
+        }
+
+        .feature-icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+
+        .feature h3 {
+            font-size: 1.2em;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        .feature p {
+            color: #666;
+            font-size: 0.95em;
+        }
+
+        /* ===== EMPTY STATE ===== */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #999;
+        }
+
+        .empty-state h2 {
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            color: #666;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: linear-gradient(90deg, #1a1f3a 0%, #2c3e50 100%);
+            color: white;
+            padding: 50px 40px 20px;
+            margin-top: 80px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 20px;
+            font-size: 1.1em;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section a {
+            color: #bbb;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 10px;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: #667eea;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #999;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .navbar { flex-direction: column; gap: 15px; }
+            .nav-center { gap: 20px; }
+            .hero { padding: 40px 20px; }
+            .hero h2 { font-size: 1.8em; }
+            .products-grid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 15px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar">
+        <a href="{% url 'pages:home' %}" class="navbar-brand">
+            <div class="logo">
+                 <span>👟</span>
+                <!-- Replace 👟 emoji with: <img src="{% static 'images/logo.png' %}" alt="Logo"> -->
+            </div>
+            <div class="brand-text">
+                <h1>Cristlaw Shoe</h1>
+                <p>Premium Footwear</p>
+            </div>
+        </a>
+
+        <ul class="nav-center">
+            <li><a href="{% url 'pages:home' %}">🏠 Home</a></li>
+            <li><a href="{% url 'products:shop' %}">👟 Shop</a></li>
+            <li><a href="{% url 'pages:about' %}">ℹ️ About</a></li>
+            <li><a href="{% url 'pages:contact' %}">📞 Contact</a></li>
+        </ul>
+
+        <div class="nav-right">
+            <a href="{% url 'cart:view_cart' %}" class="cart-icon">🛒</a>
+            <a href="{% url 'admin_panel:login' %}" class="admin-btn">🔐 Admin Demo</a>
+        </div>
+    </nav>
+
+    <!-- ===== SEARCH BAR ===== -->
+    <div class="search-section">
+        <div class="search-container">
+            <form method="GET" action="{% url 'products:search' %}" style="display: flex; gap: 10px; width: 100%;">
+                <input type="text" name="q" class="search-input" placeholder="Search shoes by name..." required>
+                <button type="submit" class="search-btn">🔍 Search</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===== HERO SECTION ===== -->
+    <div class="hero">
+        <h2>✨ Welcome to Cristlaw Shoe</h2>
+        <p>Discover the finest collection of premium footwear for every occasion</p>
+        <a href="{% url 'products:shop' %}" class="hero-btn">🛍️ Shop Now</a>
+    </div>
+
+    <!-- ===== FEATURED PRODUCTS ===== -->
+    <div class="container">
+        <div class="section-title">
+            <h2>Featured Products</h2>
+            <p>Handpicked collection of our best shoes</p>
+        </div>
+
+        {% if featured_products %}
+            <div class="products-grid">
+                {% for product in featured_products %}
+                    <div class="product-card">
+                        <div class="product-image">
+                            {% if product.product_image %}
+                                <img src="{{ product.product_image.url }}" alt="{{ product.name }}">
+                            {% else %}
+                                👟
+                            {% endif %}
+                            {% if product.stock < 5 and product.stock > 0 %}
+                                <div class="product-badge badge-sale">⚡ Limited</div>
+                            {% endif %}
+                        </div>
+
+                        <div class="product-info">
+                            <div class="product-name">{{ product.name }}</div>
+                            <div class="product-description">
+                                {{ product.description|truncatewords:12 }}
+                            </div>
+
+                            <div class="product-footer">
+                                <div class="product-price">₦{{ product.price|floatformat:0 }}</div>
+                                <div class="product-status {% if product.stock > 5 %}status-in-stock{% elif product.stock > 0 %}status-low{% else %}status-out{% endif %}">
+                                    {% if product.stock > 0 %}
+                                        ✓ In Stock
+                                    {% else %}
+                                        ✗ Out
+                                    {% endif %}
+                                </div>
+                            </div>
+
+                            <div class="product-actions">
+                                <a href="{% url 'products:product_detail' product.pk %}" class="btn-view">
+                                    👁️ View
+                                </a>
+                                {% if product.stock > 0 %}
+                                    <a href="{% url 'cart:view_cart' %}" class="btn-cart">🛒 Cart</a>
+                                {% else %}
+                                    <button class="btn-cart" style="background: #ccc; cursor: not-allowed;" disabled>🛒</button>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+
+            <!-- ===== PAGINATION ===== -->
+            {% if page_obj.paginator.num_pages > 1 %}
+                <div class="pagination">
+                    {% if page_obj.has_previous %}
+                        <a href="?page=1">« First</a>
+                        <a href="?page={{ page_obj.previous_page_number }}">‹ Previous</a>
+                    {% endif %}
+
+                    {% for num in page_obj.paginator.page_range %}
+                        {% if page_obj.number == num %}
+                            <span class="current">{{ num }}</span>
+                        {% elif num > page_obj.number|add:'-3' and num < page_obj.number|add:'3' %}
+                            <a href="?page={{ num }}">{{ num }}</a>
+                        {% endif %}
+                    {% endfor %}
+
+                    {% if page_obj.has_next %}
+                        <a href="?page={{ page_obj.next_page_number }}">Next ›</a>
+                        <a href="?page={{ page_obj.paginator.num_pages }}">Last »</a>
+                    {% endif %}
+                </div>
+            {% endif %}
+        {% else %}
+            <div class="empty-state">
+                <h2>📭 No Products Available Yet</h2>
+                <p>Check back soon for our premium shoe collection!</p>
+            </div>
+        {% endif %}
+
+        <!-- ===== ALL PRODUCTS LINK ===== -->
+        {% if featured_products %}
+            <div style="text-align: center; margin: 60px 0;">
+                <a href="{% url 'products:shop' %}" class="hero-btn" style="display: inline-block;">
+                    👟 View All Products →
+                </a>
+            </div>
+        {% endif %}
+
+        <!-- ===== WHY CHOOSE US ===== -->
+        <div class="features">
+            <div class="feature">
+                <div class="feature-icon">🚚</div>
+                <h3>Fast Delivery</h3>
+                <p>Quick and reliable delivery across Nigeria</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">✅</div>
+                <h3>Quality Guaranteed</h3>
+                <p>100% authentic premium footwear</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">💬</div>
+                <h3>24/7 Support</h3>
+                <p>Dedicated WhatsApp support team</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">💰</div>
+                <h3>Best Prices</h3>
+                <p>Competitive prices with regular discounts</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>👟 Cristlaw Shoe</h3>
+                <p style="color: #bbb; margin-bottom: 20px;">Premium footwear for everyone in Nigeria</p>
+                <p style="color: #999; font-size: 0.9em;">🏪 Ondo State, Nigeria<br>📞 +23481260204<br>📧 info@cristlawshoe.com</p>
+            </div>
+
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="{% url 'pages:home' %}">Home</a></li>
+                    <li><a href="{% url 'products:shop' %}">Shop</a></li>
+                    <li><a href="{% url 'pages:about' %}">About Us</a></li>
+                    <li><a href="{% url 'pages:contact' %}">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Customer Service</h3>
+                <ul>
+                    <li><a href="#">Shipping Info</a></li>
+                    <li><a href="#">Returns</a></li>
+                    <li><a href="#">Size Guide</a></li>
+                    <li><a href="#">FAQs</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Follow Us</h3>
+                <ul>
+                    <img src="{% static 'icons/icons8-facebook-50.svg' %}" alt="Facebook" width="40" height="40"
+         style="transition:filter 0.3s ease;"
+         onmouseover="this.style.filter='drop-shadow(0 0 8px #1877F2)';"
+         onmouseout="this.style.filter='none';"> <br>
+
+    <!-- Twitter -->
+    <img src="{% static 'icons/icons8-twitter-50.svg' %}" alt="Twitter" width="40" height="40"
+         style="transition:filter 0.3s ease;"
+         onmouseover="this.style.filter='drop-shadow(0 0 8px #1DA1F2)';"
+         onmouseout="this.style.filter='none';"> <br>
+
+    <!-- Instagram -->
+    <img src="{% static 'icons/icons8-instagram-50.svg' %}" alt="Instagram" width="40" height="40"
+         style="transition:filter 0.3s ease;"
+         onmouseover="this.style.filter='drop-shadow(0 0 8px #E1306C)';"
+         onmouseout="this.style.filter='none';"> <br>
+
+    <!-- TikTok -->
+    <img src="{% static 'icons/icons8-tiktok-50.svg' %}" alt="TikTok" width="40" height="40"
+         style="transition:filter 0.3s ease;"
+         onmouseover="this.style.filter='drop-shadow(0 0 8px #69C9D0)';"
+         onmouseout="this.style.filter='none';"> <br>
+
+    <!-- WhatsApp -->
+    <img src="{% static 'icons/icons8-whatsapp-50.svg' %}" alt="WhatsApp" width="40" height="40"
+         style="transition:filter 0.3s ease;"
+         onmouseover="this.style.filter='drop-shadow(0 0 8px #25D366)';"
+         onmouseout="this.style.filter='none';"><br>
+
+    <!-- Email -->
+    <img src="{% static 'icons/minutemailer.svg' %}" alt="Email" width="40" height="40"
+         style="transition:filter 0.3s ease;"
+         onmouseover="this.style.filter='drop-shadow(0 0 8px #e94560)';"
+         onmouseout="this.style.filter='none';"> <br>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 Cristlaw Shoe. All rights reserved. | Designed by Bolu-tech</p>
+        </div>
+    </footer>
+</body>
+</html>

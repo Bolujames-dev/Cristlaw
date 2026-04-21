@@ -1,0 +1,122 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Cristlaw Shoe</title>
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f8f9fa; color: #333; }
+        .navbar { background-color: #2c3e50; padding: 1rem 0; position: sticky; top: 0; z-index: 100; }
+        .navbar-container { max-width: 1200px; margin: 0 auto; padding: 0 20px; display: flex; justify-content: space-between; align-items: center; }
+        .navbar-brand { font-size: 1.5rem; font-weight: bold; color: white; text-decoration: none; }
+        .nav-links { display: flex; list-style: none; gap: 2rem; }
+        .nav-links a { color: white; text-decoration: none; transition: color 0.3s; }
+        .nav-links a:hover { color: #667eea; }
+        .search-section { background-color: #ecf0f1; padding: 1rem 0; }
+        .search-container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .search-form { display: flex; gap: 10px; max-width: 500px; margin: 0 auto; }
+        .search-form input { flex: 1; padding: 10px; border: 1px solid #ddd; border-radius: 4px; }
+        .search-form button { padding: 10px 20px; background-color: #667eea; color: white; border: none; border-radius: 4px; cursor: pointer; }
+        main { max-width: 1200px; margin: 0 auto; padding: 40px 20px; min-height: calc(100vh - 400px); }
+        h1 { font-size: 2.5rem; margin-bottom: 10px; color: #2c3e50; }
+        .subtitle { font-size: 1.2rem; color: #95a5a6; margin-bottom: 40px; }
+        .content-row { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-bottom: 60px; }
+        .content-row h3 { font-size: 1.5rem; margin-bottom: 15px; color: #2c3e50; }
+        .content-row p { color: #7f8c8d; line-height: 1.8; margin-bottom: 15px; }
+        .values-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; margin: 40px 0; }
+        .value-card { background: white; padding: 30px; border-radius: 8px; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        .value-icon { font-size: 3rem; margin-bottom: 15px; }
+        .value-title { font-size: 1.2rem; font-weight: 600; margin-bottom: 10px; color: #2c3e50; }
+        .value-text { color: #7f8c8d; }
+        .cta { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 60px 20px; text-align: center; border-radius: 10px; margin-top: 60px; }
+        .cta h3 { font-size: 2rem; margin-bottom: 20px; }
+        .cta p { font-size: 1.1rem; margin-bottom: 30px; }
+        .btn { padding: 12px 30px; background-color: white; color: #667eea; border: none; border-radius: 4px; cursor: pointer; font-weight: 600; text-decoration: none; display: inline-block; }
+        .btn:hover { background-color: #f8f9fa; }
+        footer { background-color: #2c3e50; color: white; margin-top: 60px; padding: 40px 20px; }
+        @media (max-width: 768px) { .content-row { grid-template-columns: 1fr; } h1 { font-size: 1.8rem; } }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="{% url 'pages:home' %}" class="navbar-brand">👟 Cristlaw Shoe</a>
+            <ul class="nav-links">
+                <li><a href="{% url 'pages:home' %}">Home</a></li>
+                <li><a href="{% url 'products:shop' %}">Shop</a></li>
+                <li><a href="{% url 'pages:about' %}">About</a></li>
+                <li><a href="{% url 'pages:contact' %}">Contact</a></li>
+                <li><a href="{% url 'cart:view_cart' %}">🛒 Cart</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="search-section">
+        <div class="search-container">
+            <form class="search-form" method="GET" action="{% url 'products:search' %}">
+                <input type="text" name="q" placeholder="Search shoes..." required>
+                <button type="submit">Search</button>
+            </form>
+        </div>
+    </div>
+
+    <main>
+        <h1>About Cristlaw Shoe</h1>
+        <p class="subtitle">Crafting Quality Footwear Since 2020</p>
+
+        <div class="content-row">
+            <div>
+                <h3>Our Story</h3>
+                <p>Cristlaw Shoe is a premium footwear retailer dedicated to providing quality shoes for every occasion. Our journey started with a simple vision: to make stylish, comfortable, and affordable shoes accessible to everyone.</p>
+                <p>We believe that the right pair of shoes can change your day, your style, and your life. That's why we carefully curate every product in our collection to meet the highest standards of quality and style.</p>
+            </div>
+            <div>
+                <h3>Our Mission</h3>
+                <p>At Cristlaw Shoe, our mission is to:</p>
+                <ul style="list-style: none;">
+                    <li>✓ Provide premium quality footwear at competitive prices</li>
+                    <li>✓ Deliver exceptional customer service and support</li>
+                    <li>✓ Source shoes from trusted and ethical suppliers</li>
+                    <li>✓ Create a community of shoe enthusiasts</li>
+                    <li>✓ Make fashion accessible to everyone</li>
+                </ul>
+            </div>
+        </div>
+
+        <h2 style="font-size: 1.8rem; margin: 40px 0 30px; color: #2c3e50;">Our Values</h2>
+        <div class="values-grid">
+            <div class="value-card">
+                <div class="value-icon">⭐</div>
+                <h4 class="value-title">Quality</h4>
+                <p class="value-text">We only sell shoes that meet our strict quality standards</p>
+            </div>
+            <div class="value-card">
+                <div class="value-icon">❤️</div>
+                <h4 class="value-title">Customer Care</h4>
+                <p class="value-text">Your satisfaction is our top priority</p>
+            </div>
+            <div class="value-card">
+                <div class="value-icon">🌱</div>
+                <h4 class="value-title">Sustainability</h4>
+                <p class="value-text">We care about our environment and our planet</p>
+            </div>
+        </div>
+
+        <div class="cta">
+            <h3>Join Our Shoe Community</h3>
+            <p>Start shopping and experience the Cristlaw Shoe difference today</p>
+            <a href="{% url 'products:shop' %}" class="btn">Shop Now</a>
+        </div>
+    </main>
+
+    <footer>
+        <div style="max-width: 1200px; margin: 0 auto; text-align: center;">
+            <p>&copy; 2024 Cristlaw Shoe. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
